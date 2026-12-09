@@ -6,7 +6,7 @@ Bilingual personal portfolio: software development, consulting, AI agents and se
 
 ## Run locally
 
-Requires Node.js 22 or later. No package installation is needed.
+Use mise to install the Node.js version in `.node-version`. No package installation is needed.
 
 ```sh
 npm run dev
