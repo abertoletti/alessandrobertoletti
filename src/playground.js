@@ -1486,9 +1486,18 @@
   const geopieno = document.querySelector('[data-project="geopieno"]');
   const keepify = document.querySelector('[data-project="keepify"]');
   const activeWords = new Set();
+  // The key phrase is highlighted in the markup; with motion on, the marker
+  // waits until the words have settled and is then drawn across it.
+  const highlight = keepify.querySelector(".keepify-highlight");
+  function setHighlight(state) {
+    highlight?.classList.toggle("is-waiting", state === "waiting");
+    highlight?.classList.toggle("is-drawing", state === "drawing");
+  }
+  if (enabled() && !reduced.matches) setHighlight("waiting");
   function composeDescription(project) {
     if (!enabled() || reduced.matches) return;
     const paragraph = project.querySelector(":scope > p");
+    const originalNodes = [...paragraph.childNodes];
     const original = paragraph.textContent;
     const accessible = document.createElement("span");
     accessible.className = "sr-only";
@@ -1509,6 +1518,7 @@
         return span;
       })
       .filter(Boolean);
+    setHighlight("waiting");
     paragraph.replaceChildren(accessible, visual);
     const bounds = paragraph.getBoundingClientRect();
     const animations = words.map((word, i) => {
@@ -1533,22 +1543,26 @@
         },
       );
     });
-    const finish = () => {
+    const finish = (draw = false) => {
       animations.forEach((a) => a.cancel());
-      paragraph.textContent = original;
+      paragraph.replaceChildren(...originalNodes);
       activeWords.delete(finish);
+      setHighlight(draw && enabled() && !reduced.matches ? "drawing" : "");
     };
     activeWords.add(finish);
     Promise.all(animations.map((a) => a.finished))
-      .then(finish)
+      .then(() => finish(true))
       .catch(() => {});
   }
   new MutationObserver(() => {
-    if (!enabled() || reduced.matches)
-      for (const finish of [...activeWords]) finish();
+    if (enabled() && !reduced.matches) return;
+    for (const finish of [...activeWords]) finish();
+    setHighlight("");
   }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   reduced.addEventListener("change", () => {
-    if (reduced.matches) for (const finish of [...activeWords]) finish();
+    if (!reduced.matches) return;
+    for (const finish of [...activeWords]) finish();
+    setHighlight("");
   });
   const formaUrbis = document.querySelector('[data-project="forma-urbis"]');
   const projects = [geopieno, keepify, formaUrbis];
@@ -1567,7 +1581,10 @@
   function resetProject(project) {
     if (!started.delete(project)) return;
     project.classList.remove("story-visible");
-    if (project === keepify) for (const finish of [...activeWords]) finish();
+    if (project === keepify) {
+      for (const finish of [...activeWords]) finish();
+      if (enabled() && !reduced.matches) setHighlight("waiting");
+    }
     if (project === formaUrbis) {
       stopTower?.();
       stopTower = null;

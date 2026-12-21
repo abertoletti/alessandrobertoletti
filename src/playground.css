@@ -858,3 +858,43 @@ body.shovel-mode:not(.no-play) main {
 @media (prefers-reduced-motion: reduce) {
   .project.story-visible .project-tower { visibility: hidden; }
 }
+/* Marker stroke on Keepify's key phrase: static by default, drawn after the words settle. */
+.keepify-highlight {
+  color: inherit;
+  background: linear-gradient(
+      100deg,
+      transparent 0.2em,
+      rgba(255, 213, 46, 0.55) 0.35em,
+      rgba(255, 207, 30, 0.62) calc(100% - 0.4em),
+      transparent calc(100% - 0.2em)
+    )
+    0 88% / 100% 62% no-repeat;
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+}
+.keepify-highlight.is-waiting {
+  background-size: 0% 62%;
+}
+.keepify-highlight.is-drawing {
+  animation: marker-draw 0.75s cubic-bezier(0.3, 0.6, 0.3, 1) both;
+}
+@keyframes marker-draw {
+  from {
+    background-size: 0% 62%;
+  }
+  to {
+    background-size: 100% 62%;
+  }
+}
+.no-play .keepify-highlight,
+.no-play .keepify-highlight.is-waiting {
+  background-size: 100% 62%;
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .keepify-highlight,
+  .keepify-highlight.is-waiting {
+    background-size: 100% 62%;
+    animation: none;
+  }
+}
