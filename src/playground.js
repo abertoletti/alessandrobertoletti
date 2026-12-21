@@ -1550,39 +1550,46 @@
   reduced.addEventListener("change", () => {
     if (reduced.matches) for (const finish of [...activeWords]) finish();
   });
-  const projectTitle = document.querySelector("#projects-title");
-  const keepifyHeading = keepify.querySelector(".project-heading");
+  const formaUrbis = document.querySelector('[data-project="forma-urbis"]');
+  const projects = [geopieno, keepify, formaUrbis];
   const started = new Set();
+  let stopTower = null;
   function startProject(project) {
     if (started.has(project)) return;
     started.add(project);
     if (!enabled() || reduced.matches) return;
     if (project === keepify) composeDescription(project);
     else project.classList.add("story-visible");
+    if (project === formaUrbis)
+      stopTower = raiseBellTower(project.querySelector(".project-tower"));
   }
-  let projectObserver;
-  function observeProjects() {
-    projectObserver?.disconnect();
-    if (started.size === 2) return;
+  // Rewind once a project is completely off screen, ready for the next visit.
+  function resetProject(project) {
+    if (!started.delete(project)) return;
+    project.classList.remove("story-visible");
+    if (project === keepify) for (const finish of [...activeWords]) finish();
+    if (project === formaUrbis) {
+      stopTower?.();
+      stopTower = null;
+    }
+  }
+  const exitObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries)
+      if (!entry.isIntersecting) resetProject(entry.target);
+  });
+  let cueObserver;
+  function observeCues() {
+    cueObserver?.disconnect();
     // IntersectionObserver percentages use viewport width, even on the vertical axis.
-    const inset = Math.round(innerHeight * 0.38);
-    projectObserver = new IntersectionObserver((entries, observer) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        if (entry.target === projectTitle) {
-          startProject(geopieno);
-          if (innerWidth > 700) startProject(keepify);
-        } else startProject(keepify);
-        observer.unobserve(entry.target);
-      }
-      if (started.size === 2) {
-        observer.disconnect();
-        removeEventListener("resize", observeProjects);
-      }
-    }, { rootMargin: `-${inset}px 0px` });
-    if (!started.has(geopieno)) projectObserver.observe(projectTitle);
-    if (!started.has(keepify)) projectObserver.observe(keepifyHeading);
+    const [top, bottom] = [0.08, 0.38].map((n) => Math.round(innerHeight * n));
+    cueObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries)
+        if (entry.isIntersecting) startProject(entry.target.closest(".project"));
+    }, { rootMargin: `-${top}px 0px -${bottom}px` });
+    for (const project of projects)
+      cueObserver.observe(project.querySelector(".project-heading"));
   }
-  observeProjects();
-  addEventListener("resize", observeProjects);
+  for (const project of projects) exitObserver.observe(project);
+  observeCues();
+  addEventListener("resize", observeCues);
 })();

@@ -37,6 +37,11 @@
       "name": "Alessandro Bertoletti",
       "url": "https://alessandrobertoletti.it/",
       "image": "https://alessandrobertoletti.it/public/portraits/optimized/neutral-v2.webp",
+      "sameAs": [
+        "https://github.com/abertoletti",
+        "https://x.com/AlleBertoletti",
+        "https://www.instagram.com/allebertoletti"
+      ],
       "jobTitle": "Independent full-stack developer and software consultant",
       "knowsAbout": [
         "Full-stack development",
@@ -87,6 +92,7 @@
     <script src="src/season-icons.js" defer></script>
     <script src="src/season-renderers.js" defer></script>
     <script src="src/snowballs.js" defer></script>
+    <script src="src/bell-tower.js" defer></script>
     <script src="src/playground.js" defer></script>
   </head>
   <body>
@@ -134,7 +140,36 @@
             </p>
             <div class="hero-actions">
               <a class="button" href="#approccio">Come lavoro <span>↓</span></a
-              ><a class="text-link" href="#progetti">I miei progetti ↗</a>
+              ><a class="text-link" href="#progetti">I miei progetti</a>
+              <nav class="social-links" aria-label="Profili social">
+                <a
+                  class="icon-link"
+                  href="https://github.com/abertoletti"
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  aria-label="GitHub"
+                  title="GitHub"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12Z" /></svg></a
+                >
+                <a
+                  class="icon-link"
+                  href="https://x.com/AlleBertoletti"
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  aria-label="X"
+                  title="X"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" /></svg></a
+                >
+                <a
+                  class="icon-link"
+                  href="https://www.instagram.com/allebertoletti"
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  aria-label="Instagram"
+                  title="Instagram"
+                  ><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" /><circle cx="12" cy="12" r="4.3" /><path d="M17.3 6.7v.01" /></svg></a
+                >
+              </nav>
             </div>
           </div>
           <div class="portrait-area">
@@ -210,12 +245,12 @@
           </div>
           <div class="approach-list">
             <article>
-              <span class="orange">01 ↗</span>
+              <span class="orange">01</span>
               <h3>Capire il problema</h3>
               <p>Chiarire esigenze, obiettivi e vincoli.</p>
             </article>
             <article>
-              <span class="orange">02 ↗</span>
+              <span class="orange">02</span>
               <h3>Definire le priorità</h3>
               <p>
                 Valutare impatto e impegno, coordinando persone, strumenti e
@@ -223,7 +258,7 @@
               </p>
             </article>
             <article>
-              <span class="orange">03 ↗</span>
+              <span class="orange">03</span>
               <h3>Costruire la soluzione</h3>
               <p>Sviluppare, verificare e migliorare il prodotto.</p>
             </article>
@@ -262,37 +297,85 @@
               stazioni più convenienti nelle vicinanze e a pianificare le soste
               per il rifornimento lungo il viaggio.
             </p>
-            <a
-              class="project-link"
-              href="https://www.geopieno.it/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Visita GeoPieno <span aria-hidden="true">↗</span></a
-            >
+            <div class="project-links">
+              <a
+                class="icon-link project-link"
+                href="https://www.geopieno.it/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Apri GeoPieno"
+                title="Apri GeoPieno"
+                ><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" /><path d="M2.5 12h19M12 2.5c3.2 3 4.3 6 4.3 9.5s-1.1 6.5-4.3 9.5c-3.2-3-4.3-6-4.3-9.5s1.1-6.5 4.3-9.5Z" /></svg></a
+              >
+            </div>
           </article>
           <article class="project" data-project="keepify">
             <div class="project-heading">
+              <h3>
+                <img
+                  class="project-wordmark"
+                  src="public/projects/keepify-logo.svg"
+                  alt="Keepify"
+                  width="165"
+                  height="43"
+                />
+              </h3>
+            </div>
+            <p>
+              Un’app web e mobile che fa da memoria personale. Raccoglie note, liste
+              e documenti, dettati, scritti o caricati, senza chiedere di
+              organizzarli. Anche mesi dopo basta una domanda per ritrovare il
+              dettaglio che serve, con il collegamento alla fonte originale.
+            </p>
+            <div class="project-links">
+              <a
+                class="icon-link project-link"
+                href="https://www.keepify.me/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Apri Keepify"
+                title="Apri Keepify"
+                ><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" /><path d="M2.5 12h19M12 2.5c3.2 3 4.3 6 4.3 9.5s-1.1 6.5-4.3 9.5c-3.2-3-4.3-6-4.3-9.5s1.1-6.5 4.3-9.5Z" /></svg></a
+              >
+            </div>
+          </article>
+          <article class="project" data-project="forma-urbis">
+            <div class="project-heading">
               <img
-                src="public/projects/keepify-symbol.svg"
+                src="public/projects/forma-urbis-mark.svg"
                 alt=""
                 width="42"
                 height="42"
               />
-              <h3>Keepify</h3>
+              <h3>Forma Urbis</h3>
+              <svg class="project-tower" viewBox="0 0 64 64" aria-hidden="true" focusable="false"></svg>
             </div>
             <p>
-              Un’app che trasforma pensieri dettati o scritti in note e
-              checklist organizzate. L’AI trascrive e inserisce i contenuti
-              nella nota o nella lista giusta, per raccogliere le idee senza
-              doverle riordinare manualmente.
+              Un atlante storico e collaborativo delle città italiane, da
+              esplorare in 3D. Scorrendo gli anni si vedono nascere piazze,
+              chiese e quartieri, con le fonti di ogni trasformazione. È open
+              source e aperto ai contributi di tutti.
             </p>
-            <a
-              class="project-link"
-              href="https://www.keepify.me/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Scopri Keepify <span aria-hidden="true">↗</span></a
-            >
+            <div class="project-links">
+              <a
+                class="icon-link project-link"
+                href="https://abertoletti.github.io/forma-urbis/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Apri Forma Urbis"
+                title="Apri Forma Urbis"
+                ><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" /><path d="M2.5 12h19M12 2.5c3.2 3 4.3 6 4.3 9.5s-1.1 6.5-4.3 9.5c-3.2-3-4.3-6-4.3-9.5s1.1-6.5 4.3-9.5Z" /></svg></a
+              >
+              <a
+                class="icon-link project-link"
+                href="https://github.com/abertoletti/forma-urbis"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Forma Urbis su GitHub"
+                title="Forma Urbis su GitHub"
+                ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12Z" /></svg></a
+              >
+            </div>
           </article>
         </div>
         <div class="coming" id="coming">
@@ -427,7 +510,7 @@
               scrivimi.
             </p>
             <a href="mailto:alessandro.bertoletti@live.it"
-              >alessandro.bertoletti@live.it <span>↗</span></a
+              >alessandro.bertoletti@live.it</a
             >
           </div>
         </div>

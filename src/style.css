@@ -259,7 +259,7 @@ h2 {
 }
 .project-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px;
 }
 .project {
@@ -282,30 +282,19 @@ h3 {
   margin: 8px 0;
 }
 .project-heading h3 {
+  flex-shrink: 0;
   margin: 0;
 }
 .meta {
   color: var(--muted);
   font-size: 12px;
 }
-.project > p {
+.project p {
   font-size: 14px;
   line-height: 1.8;
   color: var(--muted);
   max-width: 490px;
   margin: 20px 0 0;
-}
-.project-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 22px;
-  margin-top: 20px;
-  font-size: 12px;
-  color: var(--accent);
-}
-.project-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 .coming {
   width: 100%;
@@ -529,9 +518,6 @@ h3 {
   border-bottom: 1px solid #829288;
   padding-bottom: 10px;
 }
-.contact-bottom a > span {
-  margin-left: 25px;
-}
 footer {
   display: flex;
   justify-content: space-between;
@@ -706,7 +692,7 @@ footer button {
     grid-template-columns: 1fr;
     gap: 35px;
   }
-  .project > p {
+  .project p {
     font-size: 13px;
   }
   .coming {
@@ -775,9 +761,6 @@ footer button {
     display: inline-block;
     font-size: clamp(15px, 4.4vw, 21px);
     margin-top: 25px;
-  }
-  .contact-bottom a > span {
-    margin-left: 12px;
   }
   footer {
     padding: 25px 0;
@@ -966,7 +949,7 @@ h3 {
 .header-actions {
   flex-wrap: wrap;
 }
-.about-copy p, .project > p {
+.about-copy p, .project p {
   font-size: 15px;
 }
 .approach-list p, .timeline p {
@@ -1000,5 +983,68 @@ h3 {
     grid-column: 2;
     grid-row: 1;
     text-align: right;
+  }
+}
+
+/* The approved Keepify logo already contains the name, so it replaces symbol and title. */
+.project-heading {
+  min-height: 42px;
+}
+.project-heading h3 .project-wordmark {
+  display: block;
+  /* Lowercase descenders sit below the K; lift the artwork onto the heading line. */
+  margin: 4px 0 -4px;
+}
+/* Icons carry their own meaning; names remain available to assistive technology. */
+.icon-link {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  transition:
+    color 0.2s,
+    background 0.2s,
+    border-color 0.2s;
+}
+.icon-link:hover {
+  color: var(--paper);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.icon-link:focus-visible {
+  outline-offset: 3px;
+}
+.icon-link svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+.icon-link .line-icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.social-links,
+.project-links {
+  display: flex;
+  gap: 8px;
+}
+.project {
+  display: flex;
+  flex-direction: column;
+}
+.project-links {
+  margin-top: auto;
+  padding-top: 24px;
+}
+@media (max-width: 900px) {
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

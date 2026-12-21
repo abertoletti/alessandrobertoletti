@@ -30,13 +30,14 @@ Alessandro combines hands-on web and mobile product development with software co
 
 - Maintain equivalent Italian and English content and behavior. Preserve language-specific canonical URLs and reciprocal language links.
 - Describe the approach, projects, career, companies worked with and email contact. Preserve the agreed approach before the projects.
-- Current featured projects are GeoPieno and Keepify. Their descriptions and marks come from the owner's project repositories. Other projects remain a static coming-soon notice without a click interaction.
-- Contact is email only. Social links, including a GitHub profile link, are not currently part of the portfolio.
+- Current featured projects are GeoPieno, Keepify and Forma Urbis. Present Keepify as a personal memory: save without organising, find with a question, check the original source. Their descriptions and marks come from the owner's project repositories. Other projects remain a static coming-soon notice without a click interaction.
+- Contact is by email. Icon-only links to Alessandro's public GitHub, X and Instagram profiles sit in the introduction; keep them in sync with `sameAs` in the structured data.
+- Prefer familiar icons to text for external links, with accessible names. Do not use diagonal arrows anywhere on the site.
 - The career records independent development and consulting from 2023 onward, employment at Logol through 2023 with progression to R&D Manager on a legal software product, and earlier FrameTECH development and contact-center consulting. Do not repeat client names in the independent-work entry when they already appear in the companies section.
 - Atmospheres are disabled in a new browser tab. The selected atmosphere carries across language changes in the same tab. Each enabled season has its own contextual interaction: autumn wind, winter snowball throwing, spring flowers and pollinators, summer sand digging with mouse or touch and a clearing wave.
 - Snowballs are charged by holding and pulling backward; release sends the ball in the opposite direction. The preview must match the actual throw. Impacts can make page elements fall, with a way to restore them. Avoid text selection while this tool is active.
 - The professional seasonal portrait stays in front. A pointer-centered aperture with a short trail reveals only a portion of the playful seasonal portrait underneath. Provide touch and keyboard equivalents. Do not restore random portrait selection or stretching the entire portrait.
-- Play a short route animation for GeoPieno when projects enter view. Preserve the approved Keepify text animation.
+- Play a short route animation for GeoPieno when projects enter view. Preserve the approved Keepify text animation. For Forma Urbis, raise a small bell tower inside its scaffolding beside the title in about five seconds, then fade it out. Replay the project animations each time the projects return to view.
 - `/postiz/` contains separate publicly reachable application-information and legal pages. All of its HTML pages must remain `noindex` and outside the portfolio sitemap; do not block crawling that is needed to read the exclusion.
 - Preserve public HTTPS access, discoverable icons, readable HTML without JavaScript and the production build's asset boundaries. Original supplied corporate imagery, CV and local retouch comparisons must not enter the production build.
 - Do not invent employment details, qualifications, project features, testimonials, client endorsements or numerical performance claims.
@@ -53,7 +54,7 @@ Alessandro combines hands-on web and mobile product development with software co
 ## Evidence on Hand
 
 - `index.html` and `en/index.html`: approved bilingual public copy, career dates, project descriptions and contact details.
-- `public/projects/`: approved GeoPieno and Keepify marks.
+- `public/projects/`: approved GeoPieno, Keepify and Forma Urbis marks.
 - `public/companies/`: FrameTECH, Logol and Dynabit company marks; their inclusion records actual work history, not a testimonial.
 - `public/portraits/optimized/`: approved professional and playful seasonal portraits. The source assets and comparison files are for editing, not public-build content.
 - `README.md`: implementation, deployment, content and asset provenance notes.

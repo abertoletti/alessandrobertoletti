@@ -222,7 +222,7 @@ Le etichette funzionali, le date, i tag, le informazioni sul ritratto e i comand
 
 Contenitore centrato, largo `calc(100% - 112px)` fino a un massimo di 1180 px. Sotto i 1000 px usa `calc(100% - 64px)`; sotto i 700 px usa `calc(100% - 40px)`. Il margine effettivo resta almeno 56, 32 o 20 px secondo il breakpoint e cresce quando interviene il limite massimo. I fondi a tutta larghezza contengono un blocco interno con questi margini; non richiedono un secondo rientro duplicato.
 
-La struttura desktop usa rapporti diversi secondo il contenuto: introduzione 1.5:1 con distanza 70 px; approccio 1.4:1 con distanza 95 px; progetti su due colonne uguali con distanza 32 px; timeline su data, contenuto e tipo (210 px / flessibile / 110 px) con distanza 25 px. Non è una griglia uniforme di card. Il ritmo di sezione è 86 px sopra e sotto; su mobile è 58 px, con eccezioni locali già codificate.
+La struttura desktop usa rapporti diversi secondo il contenuto: introduzione 1.5:1 con distanza 70 px; approccio 1.4:1 con distanza 95 px; progetti su tre colonne uguali con distanza 32 px (una colonna fino a 900 px); timeline su data, contenuto e tipo (210 px / flessibile / 110 px) con distanza 25 px. Non è una griglia uniforme di card. Il ritmo di sezione è 86 px sopra e sotto; su mobile è 58 px, con eccezioni locali già codificate.
 
 A 700 px o meno, introduzione, approccio, progetti e timeline passano a una colonna. La testata va su due righe: marchio e controlli sopra, navigazione distribuita sotto. La testata desktop ha un minimo di 100 px e può andare a capo; su mobile il minimo è 108 px. I controlli stagionali mantengono la geometria base e crescono proporzionalmente al testo ingrandito. Il ritratto resta quadrato, con massimo 370 px desktop e 350 px mobile. I loghi aziendali si adattano con colonne da almeno 130 px.
 
@@ -254,7 +254,7 @@ Carattere concordato: **essenziali e discreti, con dettagli curati**. I framment
 
 ### Buttons and links
 
-Il pulsante primario è pieno, in inchiostro verde con testo bianco, rientro 16 × 21 px e spazio tra testo e simbolo di 40 px. L'hover passa a salvia in 200 ms; il focus usa un contorno da 2 px con offset 6 px. Su mobile il rientro è 15 × 18 px. L'azione secondaria è un semplice link testuale: non aggiungere un secondo pulsante pieno per simmetria. I link di progetto usano l'accento e mostrano una sottolineatura al passaggio.
+Il pulsante primario è pieno, in inchiostro verde con testo bianco, rientro 16 × 21 px e spazio tra testo e simbolo di 40 px. L'hover passa a salvia in 200 ms; il focus usa un contorno da 2 px con offset 6 px. Su mobile il rientro è 15 × 18 px. L'azione secondaria è un semplice link testuale: non aggiungere un secondo pulsante pieno per simmetria. I link esterni di progetto e i profili social sono pulsanti circolari da 44 px con sola icona e bordo sottile; al passaggio si riempiono di accento. Il nome resta in `aria-label` e `title`.
 
 ### Navigation and language
 
@@ -266,7 +266,7 @@ Tag di competenze su fondo trasparente, bordo sottile e raggio minimo; rientro 7
 
 ### Project entries and timeline
 
-Le voci progetto associano simbolo approvato, titolo e descrizione breve, con una linea superiore. Non aggiungere una seconda immagine o ripetere il nome in un banner decorativo. La timeline usa linee orizzontali e colonne; il colore attenuato distingue le descrizioni. I frammenti di anteprima non sostituiscono i marchi approvati con icone inventate.
+Le voci progetto associano simbolo approvato, titolo e descrizione breve, con una linea superiore. Il logo di Keepify contiene già il nome e sostituisce simbolo e titolo. Le animazioni di GeoPieno e Forma Urbis sono piccole, monocrome in accento e stanno accanto al titolo. Non aggiungere una seconda immagine o ripetere il nome in un banner decorativo. La timeline usa linee orizzontali e colonne; il colore attenuato distingue le descrizioni. I frammenti di anteprima non sostituiscono i marchi approvati con icone inventate.
 
 ### Atmosphere controls and menu
 

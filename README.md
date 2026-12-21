@@ -23,6 +23,7 @@ The local server uses http://127.0.0.1:4173. Stop the development server before 
 - `src/style.css`: page layout and responsive styles.
 - `src/main.js`, `src/portrait-framing.js`: portrait selection, framing, crossfade and direct high-resolution image rendering.
 - `src/playground.js`: optional atmospheres, input, scene state and animation loop.
+- `src/bell-tower.js`: the small Forma Urbis bell tower and its five-second construction animation.
 - `src/season-icons.js`, `src/season-renderers.js`: shared icons and canvas renderers.
 - `src/playground.css`: seasonal appearance, controls and tools.
 - `public/portraits/optimized/`: nine high-quality production WebP portraits, encoded at 98% quality.
@@ -36,15 +37,15 @@ Original generated images and retouch comparisons are retained in the repository
 
 ## Content and interactions
 
-Update both HTML pages when editing copy. The page order is introduction, approach, projects, experience, companies and contact. Contact uses email only.
+Update both HTML pages when editing copy. The page order is introduction, approach, projects, experience, companies and contact. Contact uses email. Icon links to the public GitHub, X and Instagram profiles sit in the introduction.
 
-Atmospheres start off. Autumn has leaves and a wind tool; winter has snowballs formed automatically anywhere and thrown in the opposite direction by pulling back and releasing. Snowballs can knock down photos, headings, buttons and tags; Put things back restores affected elements, and switching seasons resets the scene; spring has growing flowers, butterflies and bees; summer has sand, a shovel that supports mouse and touch, and a wave that clears grooves. Escape exits a tool. Reduced-motion preferences and the footer interaction toggle are respected. Text and navigation remain available without JavaScript.
+Atmospheres start off. Autumn has leaves and a wind tool; winter has snowballs formed automatically anywhere and thrown in the opposite direction by pulling back and releasing. Snowballs can knock down photos, headings, buttons and tags; Put things back restores affected elements, and switching seasons resets the scene; spring has growing flowers, butterflies and bees; summer has sand, a shovel that supports mouse and touch, and a wave that clears grooves. In the projects, a small bell tower rises inside its scaffolding beside the Forma Urbis title, then fades like the GeoPieno route. The project animations replay each time the projects return to view. The tower and route stay hidden with reduced motion or interactions off. Escape exits a tool. Reduced-motion preferences and the footer interaction toggle are respected. Text and navigation remain available without JavaScript.
 
 The professional portrait is always shown. In each season, a circular opening follows the pointer with a soft spring and short decorative trail; it grows on entry and closes on exit. The opening reveals the playful photo underneath; dragging a finger or using arrow keys provides the same limited reveal. Neutral mode always uses the main portrait. Portraits were edited from the supplied reference through ElevenLabs, with a subsequent local under-eye correction that preserves pixels outside feathered masks.
 
 ## Sources and credits
 
-- Project descriptions and approved brand assets: the owner's GeoPieno and Keepify repositories.
+- Project descriptions and approved brand assets: the owner's GeoPieno, Keepify and Forma Urbis repositories.
 - Company logos: official FrameTECH/Longwave, Logol and Dynabit websites, retrieved 2026-11-16.
 - Typography: DM Sans from Google Fonts, with system fallback.
 - Interaction references: https://www.bruno-simon.com/, https://whimsy.joshwcomeau.com/ and Apple's Liquid Glass motion guidance. No source code was copied from these portfolios.

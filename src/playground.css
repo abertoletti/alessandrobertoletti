@@ -745,7 +745,7 @@ body.shovel-mode:not(.no-play) main {
   pointer-events: none;
 }
 
-/* The route is decorative and plays once when the projects enter the reading area. */
+/* The route is decorative and plays each time the projects enter the reading area. */
 .project-route {
   flex: 0 1 120px;
   min-width: 0;
@@ -809,4 +809,52 @@ body.shovel-mode:not(.no-play) main {
 }
 @media (prefers-reduced-motion: reduce) {
   .project.story-visible .project-route { visibility: hidden; }
+}
+
+/* The bell tower stands on the title's baseline and uses the free space above it. */
+.project-tower {
+  flex: 0 1 64px;
+  min-width: 0;
+  height: 64px;
+  margin-block: -22px 0;
+  margin-inline-start: auto;
+  color: var(--accent);
+  visibility: hidden;
+  pointer-events: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.project.story-visible .project-tower {
+  visibility: visible;
+}
+.project-tower.tower-complete {
+  animation: tower-leave 600ms 1400ms both;
+}
+@keyframes tower-leave {
+  to { opacity: 0; visibility: hidden; }
+}
+.tower-ground {
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+  opacity: 0.4;
+}
+.tower-front, .tower-side, .tower-inside {
+  stroke: currentColor;
+  stroke-width: 0.7;
+}
+.tower-front { fill: color-mix(in srgb, var(--accent) 22%, var(--paper)); }
+.tower-side { fill: color-mix(in srgb, var(--accent) 48%, var(--paper)); }
+.tower-inside { fill: var(--accent); }
+.tower-opening { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.tower-scaffold, .tower-crane path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.6;
+}
+.tower-scaffold .tower-deck { stroke-width: 1.1; }
+.tower-crane rect { fill: currentColor; }
+.no-play .project.story-visible .project-tower { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .project.story-visible .project-tower { visibility: hidden; }
 }
