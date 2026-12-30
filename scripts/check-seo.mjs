@@ -28,9 +28,20 @@ assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]), [ba
 const robots = await read("robots.txt");
 assert(robots.includes(`Sitemap: ${base}sitemap.xml`));
 assert(!/^Disallow:\s*\/(?:\s|postiz)/mi.test(robots), "Crawlers must be able to read Postiz noindex");
-for (const file of await readdir(path.join(root, "postiz"))) {
-  if (!file.endsWith(".html")) continue;
+const redirects = {
+  "index.html": "https://brand-folio.app/",
+  "privacy.html": "https://brand-folio.app/privacy",
+  "terms.html": "https://brand-folio.app/terms",
+  "data-deletion.html": "https://brand-folio.app/data-deletion",
+};
+assert.deepEqual((await readdir(path.join(root, "postiz"))).filter(f => f.endsWith(".html")).sort(), Object.keys(redirects).sort());
+for (const [file, target] of Object.entries(redirects)) {
   const html = await read(`postiz/${file}`);
-  assert(tags(html, "meta").find(t => t.name === "robots")?.content.includes("noindex"), `Missing noindex on ${file}`);
+  const meta = tags(html, "meta");
+  assert.equal(meta.find(t => t.name === "robots")?.content, "noindex, follow", file);
+  assert.deepEqual(meta.filter(t => t["http-equiv"] === "refresh").map(t => t.content), [`0; url=${target}`], file);
+  assert.deepEqual(tags(html, "link").filter(t => t.rel === "canonical").map(t => t.href), [target], file);
+  assert.deepEqual(tags(html, "a").map(t => t.href), [target], file);
+  assert.doesNotMatch(html, /postiz|brand hub/i, file);
 }
-console.log(`SEO checks passed (${root}): canonical URLs, languages, schema, sitemap and Postiz noindex.`);
+console.log(`SEO checks passed (${root}): canonical URLs, languages, schema, sitemap and Brand Folio redirects.`);
